@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://asam42916-lgtm.github.io/chess/preview.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-title" content="شطرنج"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preload" href="kufi.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Kufi;src:url(kufi.woff2) format('woff2');font-weight:600;font-display:swap}
@@ -79,6 +80,7 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
 .row button,.list button{min-height:52px;padding:10px 16px;border-radius:3px;border:1.5px solid #b59a63;font-weight:600;font-size:16px}
 .row button:hover,.list button:hover,.pick button:hover{background:#e2cf9f}
 .row .main{background:var(--green);border-color:var(--green);color:var(--cream);flex:1.5}.row .main:hover{background:var(--green2)}
+.slim{margin-top:10px}.slim button{min-height:46px}
 .link{margin-top:14px;padding:12px 14px;background:#fbf4e0;border-radius:3px;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:text;-webkit-user-select:text;text-align:left}
 .list{display:grid;gap:8px;margin-top:14px}.list button{text-align:start}.danger{color:var(--red)}
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
@@ -130,6 +132,6 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
 <section id="sheet" aria-live="polite"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الرقعة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=aa6b8c2a"></script>
+<script src="app.js?v=9866d11d"></script>
 </body>
 </html>
