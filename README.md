@@ -35,7 +35,6 @@
 ```bash
 npm install
 node build.mjs        # يبني الملفات في dist
-node test/e2e2.mjs    # يختبر لاعبين اثنين على خادم محلي
 ```
 
 المكتبات: three.js وchess.js (رخصتا MIT وBSD-2)، وخطّا Reem Kufi وIBM Plex Sans Arabic (رخصة OFL).
