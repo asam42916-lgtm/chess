@@ -70,9 +70,10 @@ button:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
 #menu,#flip{border:1.5px solid #4d7468;border-radius:3px;padding:11px 13px;min-height:48px;font-weight:600;white-space:nowrap}
 #menu:hover,#flip:hover,#crowd:hover{background:var(--green2)}
 /* زر الإرجاع: يطلع فوق اللوح السفلي أول ما تتحرك الطاولة عن وضعها */
-#reset{position:fixed;bottom:calc(var(--dock,0px) + 30px);left:50%;transform:translate(-50%,14px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:9px;background:var(--gold);color:var(--ink);font-weight:600;font-size:17px;min-height:50px;padding:0 20px;border-radius:3px;box-shadow:0 3px 0 #8d661b;transition:opacity .18s,transform .18s,visibility 0s .18s}
-#reset.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .18s,transform .18s}.home #reset{display:none}
-#reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#reset{position:fixed;top:calc(var(--foe,70px) + 23px);left:10px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 2px 0 #8d661b;opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .18s,transform .18s,visibility 0s .18s}
+#reset.show{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}.home #reset{display:none}
+#reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rs{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--gold);vertical-align:-.35em;margin:0 2px}.rs svg{width:.95em;height:.95em;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #status{flex:1;min-width:0}
 .ln{display:flex;align-items:center;gap:10px;width:100%}#hint{flex:1;min-width:0}
 .clock{font:600 22px/1 Plex,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;background:#0a1f1b;border-radius:3px;padding:9px 11px;min-width:82px;text-align:center;color:var(--sub)}
@@ -133,7 +134,7 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
   #dock{padding:18px 18px calc(env(safe-area-inset-bottom) + 22px)}
   #status{white-space:normal;font-size:28px}
   .ctl{flex-wrap:wrap;margin-top:12px}.ctl .sp{display:none}#mic{width:100%}#menu,#flip{flex:1}
-  #reset{left:calc((100vw - clamp(230px,25vw,330px))/2);bottom:26px}
+  #reset{top:12px;left:12px}
   .ln{flex-wrap:wrap}.clock{font-size:28px;padding:11px 14px;min-width:110px}#scope{margin-inline-start:0}.rvList{max-height:calc(100dvh - 190px)}
   .note{flex-wrap:wrap}.note span{width:100%}
   #sheet{inset-block:0;left:auto;right:0;width:clamp(300px,36vw,460px);max-height:none;transform:translateX(calc(100% + 20px))}
@@ -161,10 +162,10 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
     </div>
   </section>
 </main>
-<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg>رجّع الطاولة</button>
+<button id="reset" aria-label="رجّع الطاولة" title="رجّع الطاولة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg></button>
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الرقعة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=04b7a959"></script>
+<script src="app.js?v=235a1765"></script>
 </body>
 </html>
