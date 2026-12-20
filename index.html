@@ -104,6 +104,8 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
 .qr{margin-top:14px;display:grid;place-items:center}.qr svg{width:min(270px,70vw,46dvh);display:block}
 .tips{margin:10px 0 0;padding-inline-start:24px;display:grid;gap:9px;font-size:16.5px;line-height:1.55}
 .rvTop{display:flex;align-items:center;gap:12px}.rvTop b{flex:1;font-size:17px}.rvTop button{min-height:42px;padding:6px 14px;border:1.5px solid #b59a63;border-radius:3px;font-weight:600}
+.rvSum{display:grid;gap:2px;margin-top:8px;font-size:14.5px;color:#3d4a3f}.rvSum b{font-weight:600}
+.tg{margin-inline-start:auto;font-style:normal;font-weight:600;font-size:13px;min-width:26px;text-align:center;border-radius:3px;padding:1px 4px;color:#fff}.tg.b{background:#b3261e}.tg.m{background:#d9822b}.tg.i{background:#c9a04a;color:#2a1c06}.rvList [aria-current=true] .tg{box-shadow:0 0 0 1.5px var(--cream)}
 .rvList{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:min(190px,24dvh);overflow:auto;overscroll-behavior:contain}
 .rvList button{display:flex;align-items:center;gap:7px;min-height:42px;padding:3px 8px;border-radius:3px;text-align:start;font-size:14.5px;line-height:1.3;background:#e3d2a4}.rvList i{font-style:normal;font-size:13px;min-width:19px;color:#6b5a30}.rvList img{width:32px;height:32px;flex:none}.rvList [aria-current=true]{background:var(--green);color:var(--cream)}.rvList [aria-current=true] i{color:var(--gold)}
 .slim{margin-top:10px}.slim button{min-height:46px}
@@ -138,7 +140,7 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
   .ln{flex-wrap:wrap}.clock{font-size:28px;padding:11px 14px;min-width:110px}#scope{margin-inline-start:0}.rvList{max-height:calc(100dvh - 190px)}
   .note{flex-wrap:wrap}.note span{width:100%}
   #sheet{inset-block:0;left:auto;right:0;width:clamp(300px,36vw,460px);max-height:none;transform:translateX(calc(100% + 20px))}
-  #sheetIn{padding:30px 30px}  #toast{left:calc((100vw - clamp(230px,25vw,330px))/2);top:24px}
+  #sheetIn{padding:30px 30px;max-height:100dvh}  #toast{left:calc((100vw - clamp(230px,25vw,330px))/2);top:24px}
 }
 @media (orientation:landscape) and (max-height:480px){
   #foe{padding:8px 12px;min-height:0}#foe>img{width:34px;height:34px}#dock{padding:4px 12px 10px}#status{font-size:19px}.clock{font-size:18px;padding:6px 8px;min-width:68px}#hint{font-size:13px;min-height:0}#mic .orb{width:40px;height:40px}#mic{min-height:40px;font-size:15px}.ctl{margin-top:4px;gap:6px}#menu,#flip{padding:6px 8px;min-height:40px;font-size:14px}h1{font-size:36px}#sheetIn{padding:14px 22px}.cap{width:34px;height:34px}.cap b{min-width:18px;height:18px;line-height:18px;font-size:12px}.caps{gap:4px}.guide img{width:44px;height:55px}
@@ -166,6 +168,6 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الرقعة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=6a5c7849"></script>
+<script src="app.js?v=ffbaef03"></script>
 </body>
 </html>
