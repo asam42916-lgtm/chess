@@ -70,8 +70,8 @@ button:focus-visible{outline:3px solid #ffd772;outline-offset:2px}
 #menu,#flip{border:1.5px solid #4d7468;border-radius:3px;padding:11px 13px;min-height:48px;font-weight:600;white-space:nowrap}
 #menu:hover,#flip:hover,#crowd:hover{background:var(--green2)}
 /* زر الإرجاع: يطلع فوق اللوح السفلي أول ما تتحرك الطاولة عن وضعها */
-#reset{position:fixed;top:calc(var(--foe,70px) + 23px);left:10px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink);box-shadow:0 2px 0 #8d661b;opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .18s,transform .18s,visibility 0s .18s}
-#reset.show{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}.home #reset{display:none}
+#reset{display:none;flex:none!important;width:48px;min-height:48px;padding:0;place-items:center;border-radius:3px;background:var(--gold);color:var(--ink);border:1.5px solid var(--gold)}
+#reset.show{display:grid;animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.7);opacity:0}}@media (prefers-reduced-motion:reduce){#reset.show{animation:none}}
 #reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .rs{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--gold);vertical-align:-.35em;margin:0 2px}.rs svg{width:.95em;height:.95em;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #status{flex:1;min-width:0}
@@ -104,6 +104,8 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
 .qr{margin-top:14px;display:grid;place-items:center}.qr svg{width:min(270px,70vw,46dvh);display:block}
 .tips{margin:10px 0 0;padding-inline-start:24px;display:grid;gap:9px;font-size:16.5px;line-height:1.55}
 .rvTop{display:flex;align-items:center;gap:12px}.rvTop b{flex:1;font-size:17px}.rvTop button{min-height:42px;padding:6px 14px;border:1.5px solid #b59a63;border-radius:3px;font-weight:600}
+.rank{margin-top:14px;padding:12px 14px;border:1.5px solid #b59a63;border-radius:3px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}.rank b{font-size:20px}.rank span{font-size:15px;justify-self:end}.rank i{grid-column:1/-1;height:8px;border-radius:4px;background:#d8c595;overflow:hidden;margin-top:6px}.rank i::before{content:"";display:block;height:100%;width:var(--p);background:var(--green)}.rank small{grid-column:1/-1;font-size:14px;color:#4c5a4d}
+.rk{font-weight:600}.rt{font-weight:400;font-size:.85em;opacity:.8;margin-inline-start:4px}
 .rvSum{display:grid;gap:2px;margin-top:8px;font-size:14.5px;color:#3d4a3f}.rvSum b{font-weight:600}
 .tg{margin-inline-start:auto;font-style:normal;font-weight:600;font-size:13px;min-width:26px;text-align:center;border-radius:3px;padding:1px 4px;color:#fff}.tg.b{background:#b3261e}.tg.m{background:#d9822b}.tg.i{background:#c9a04a;color:#2a1c06}.rvList [aria-current=true] .tg{box-shadow:0 0 0 1.5px var(--cream)}
 .rvList{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:min(190px,24dvh);overflow:auto;overscroll-behavior:contain}
@@ -136,14 +138,14 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
   #dock{padding:18px 18px calc(env(safe-area-inset-bottom) + 22px)}
   #status{white-space:normal;font-size:28px}
   .ctl{flex-wrap:wrap;margin-top:12px}.ctl .sp{display:none}#mic{width:100%}#menu,#flip{flex:1}
-  #reset{top:12px;left:12px}
+
   .ln{flex-wrap:wrap}.clock{font-size:28px;padding:11px 14px;min-width:110px}#scope{margin-inline-start:0}.rvList{max-height:calc(100dvh - 190px)}
   .note{flex-wrap:wrap}.note span{width:100%}
   #sheet{inset-block:0;left:auto;right:0;width:clamp(300px,36vw,460px);max-height:none;transform:translateX(calc(100% + 20px))}
   #sheetIn{padding:30px 30px;max-height:100dvh}  #toast{left:calc((100vw - clamp(230px,25vw,330px))/2);top:24px}
 }
 @media (orientation:landscape) and (max-height:480px){
-  #foe{padding:8px 12px;min-height:0}#foe>img{width:34px;height:34px}#dock{padding:4px 12px 10px}#status{font-size:19px}.clock{font-size:18px;padding:6px 8px;min-width:68px}#hint{font-size:13px;min-height:0}#mic .orb{width:40px;height:40px}#mic{min-height:40px;font-size:15px}.ctl{margin-top:4px;gap:6px}#menu,#flip{padding:6px 8px;min-height:40px;font-size:14px}h1{font-size:36px}#sheetIn{padding:14px 22px}.cap{width:34px;height:34px}.cap b{min-width:18px;height:18px;line-height:18px;font-size:12px}.caps{gap:4px}.guide img{width:44px;height:55px}
+  #foe{padding:8px 12px;min-height:0}#foe>img{width:34px;height:34px}#dock{padding:4px 12px 10px}#status{font-size:19px}.clock{font-size:18px;padding:6px 8px;min-width:68px}#hint{font-size:13px;min-height:0}#mic .orb{width:40px;height:40px}#mic{min-height:40px;font-size:15px}.ctl{margin-top:4px;gap:6px}#menu,#flip{padding:6px 8px;min-height:40px;font-size:14px}#reset{min-height:40px;width:40px}h1{font-size:36px}#sheetIn{padding:14px 22px}.cap{width:34px;height:34px}.cap b{min-width:18px;height:18px;line-height:18px;font-size:12px}.caps{gap:4px}.guide img{width:44px;height:55px}
 }
 @media (max-width:380px) and (orientation:portrait){h1{font-size:42px}#micLabel{font-size:15px;max-width:62px}#mic .orb{width:54px;height:54px}#mic{gap:8px}#menu,#flip{padding:10px 10px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
@@ -160,14 +162,13 @@ h1{font:600 50px/1.2 Kufi,serif;color:var(--green);display:flex;align-items:base
     <div id="voice"></div>
     <div class="ctl">
       <button id="mic" aria-pressed="false"><span class="orb"><i class="star"></i><i class="star"></i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></span><span id="micLabel">شغّل المايك</span></button>
-      <span class="sp"></span><button id="flip">من فوق</button><button id="menu">خيارات</button>
+      <span class="sp"></span><button id="reset" aria-label="رجّع الطاولة" title="رجّع الطاولة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg></button><button id="flip">من فوق</button><button id="menu">خيارات</button>
     </div>
   </section>
 </main>
-<button id="reset" aria-label="رجّع الطاولة" title="رجّع الطاولة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg></button>
 <section id="sheet"><div id="sheetIn"></div></section>
 <div id="toast" role="status"></div>
 <script>window.onerror=function(m){if(!document.body.classList.contains('ready')&&!document.getElementById('nogl')){var d=document.createElement('div');d.id='nogl';d.textContent='ما قدرنا نعرض الرقعة في هذا المتصفح. افتح الرابط في كروم أو سفاري محدّث.';document.body.append(d)}}</script>
-<script src="app.js?v=ffbaef03"></script>
+<script src="app.js?v=85e808a2"></script>
 </body>
 </html>
